@@ -260,4 +260,611 @@
   /* 封面文字：位置按封面图留白区校准 */
   .cover-text {
     position: absolute;
-    lef
+    left: 12%;
+    right: 12%;
+    top: 7.4%;
+    text-align: center;
+    text-shadow: 0 2px 10px rgba(0, 0, 0, .85), 0 0 28px rgba(0, 0, 0, .5);
+  }
+  .cover-text .kicker { font-size: clamp(9px, 2.6vw, 11px); }
+  .cover-title {
+    margin: 10px 0 8px;
+    font-family: "STKaiti", "KaiTi", "Kaiti SC", "Songti SC", serif;
+    font-size: clamp(38px, 11vw, 56px);
+    font-weight: 700;
+    letter-spacing: .12em;
+    text-indent: .12em;
+    line-height: 1.1;
+  }
+  .cover-to {
+    font-size: clamp(12px, 3.4vw, 14px);
+    letter-spacing: .3em;
+    text-indent: .3em;
+    color: rgba(255, 240, 214, .9);
+  }
+  .cover-hint {
+    position: absolute;
+    left: 50%;
+    bottom: 4.2%;
+    transform: translateX(-50%);
+    padding: 8px 20px;
+    border-radius: 999px;
+    border: 1px solid rgba(232, 196, 119, .5);
+    background: rgba(8, 18, 38, .5);
+    color: var(--gold-light);
+    font-size: 12px;
+    letter-spacing: .2em;
+    text-indent: .2em;
+    white-space: nowrap;
+    animation: breathe 2.4s ease-in-out infinite;
+  }
+
+  /* 内页祝福：位置按内页图留白区校准（避开右下花卉、左下小地球） */
+  .letter {
+    position: absolute;
+    left: 14%;
+    right: 14%;
+    top: 11%;
+    bottom: 25%;
+    overflow-y: auto;
+    scrollbar-width: none;
+  }
+  .letter::-webkit-scrollbar { display: none; }
+  .letter-inner {
+    min-height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+  .lines { color: var(--ink); }
+  .line {
+    font-family: "STKaiti", "KaiTi", "Kaiti SC", "Songti SC", "Noto Serif SC", serif;
+    font-size: clamp(15px, 4.2vw, 19px);
+    line-height: 2.05;
+    letter-spacing: .04em;
+    margin-bottom: .25em;
+  }
+  .line.first {
+    font-size: clamp(19px, 5.2vw, 24px);
+    font-weight: 700;
+    margin-bottom: .8em;
+    color: #3d2a1c;
+  }
+  .sign {
+    margin-top: 1.1em;
+    text-align: right;
+    font-size: clamp(12px, 3.4vw, 14px);
+    color: #6b5238;
+    font-family: "STKaiti", "KaiTi", "Kaiti SC", "Songti SC", serif;
+  }
+
+  .gold-btn {
+    align-self: center;
+    margin-top: 24px;
+    padding: 12px 28px;
+    border: none;
+    border-radius: 999px;
+    background: linear-gradient(180deg, #f3d98f 0%, #d8ab52 52%, #b9852f 100%);
+    color: #432c12;
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: .14em;
+    box-shadow: 0 10px 24px rgba(185, 133, 47, .4), inset 0 1px 0 rgba(255,255,255,.6);
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  .gold-btn:active { transform: scale(.96); }
+
+  /* 逐行浮现：用 animation 而非 transition，手机上重播更可靠 */
+  .reveal { opacity: 0; }
+  .reveal.show { animation: lineIn .8s cubic-bezier(.22,.68,.3,1) both; }
+  @keyframes lineIn {
+    from { opacity: 0; transform: translateY(18px); filter: blur(1.5px); }
+    60%  { filter: blur(0); }
+    to   { opacity: 1; transform: translateY(0); filter: blur(0); }
+  }
+
+  /* ============================================================
+     屏 3：烟花结尾
+     ============================================================ */
+  #sc-finale {
+    background: radial-gradient(120% 90% at 50% 18%, #2b1d40 0%, #121331 46%, #060a18 100%);
+  }
+  .finale-bg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transform: scale(1.12);
+    filter: blur(8px) brightness(.36) saturate(1.15);
+    z-index: 0;
+  }
+  .finale-mask {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    background: radial-gradient(120% 90% at 50% 22%, rgba(43, 29, 64, .28) 0%, rgba(6, 10, 24, .74) 72%);
+  }
+  #sc-finale .fx-canvas { z-index: 1; }
+  .finale-inner {
+    position: relative;
+    z-index: 2;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 32px;
+    pointer-events: none;
+  }
+  .finale-title {
+    font-family: "STKaiti", "KaiTi", "Kaiti SC", "Songti SC", serif;
+    font-size: clamp(32px, 9vw, 46px);
+    font-weight: 700;
+    letter-spacing: .1em;
+    filter: drop-shadow(0 6px 24px rgba(255, 190, 90, .4));
+    animation: pop .9s cubic-bezier(.2, 1.4, .4, 1) both;
+  }
+  .finale-year {
+    margin-top: 14px;
+    font-size: 14px;
+    letter-spacing: .5em;
+    text-indent: .5em;
+    color: rgba(255, 236, 196, .85);
+    animation: fadeUp .9s .25s both;
+  }
+  .finale-sign {
+    margin-top: 26px;
+    font-size: 14px;
+    letter-spacing: .12em;
+    color: rgba(255, 244, 224, .92);
+    font-family: "STKaiti", "KaiTi", "Kaiti SC", "Songti SC", serif;
+    animation: fadeUp .9s .45s both;
+  }
+  .ghost-btn {
+    pointer-events: auto;
+    margin-top: 40px;
+    padding: 11px 26px;
+    border-radius: 999px;
+    border: 1px solid rgba(232, 196, 119, .6);
+    background: rgba(255, 240, 200, .06);
+    color: var(--gold-light);
+    font-size: 13px;
+    letter-spacing: .18em;
+    cursor: pointer;
+    animation: fadeUp .9s .65s both;
+  }
+  .ghost-btn:active { transform: scale(.96); }
+  @keyframes pop {
+    from { opacity: 0; transform: scale(.82); }
+    to   { opacity: 1; transform: scale(1); }
+  }
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(16px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ============================================================
+     合拢转场：上下两片“贺卡”在中间合上，再打开
+     ============================================================ */
+  #shutter {
+    position: absolute;
+    inset: 0;
+    z-index: 60;
+    pointer-events: none;
+  }
+  #shutter.busy { pointer-events: auto; }
+  .sh-half {
+    position: absolute;
+    left: 0;
+    right: 0;
+    height: 50.5%;
+    background:
+      radial-gradient(90% 60% at 50% 50%, rgba(40, 70, 120, .55), rgba(8, 17, 38, 0) 70%),
+      linear-gradient(160deg, #12264d, #0a1730 58%, #071126);
+    transition: transform .62s cubic-bezier(.7, 0, .28, 1);
+  }
+  .sh-top {
+    top: 0;
+    transform: translateY(-101%);
+    border-bottom: 1px solid rgba(232, 196, 119, .55);
+    box-shadow: 0 12px 40px rgba(0,0,0,.5);
+  }
+  .sh-bottom {
+    bottom: 0;
+    transform: translateY(101%);
+    border-top: 1px solid rgba(232, 196, 119, .55);
+    box-shadow: 0 -12px 40px rgba(0,0,0,.5);
+  }
+  #shutter.closed .sh-top,
+  #shutter.closed .sh-bottom { transform: translateY(0); }
+
+  .sh-seal {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    z-index: 2;
+    width: 76px;
+    height: 76px;
+    margin: -38px 0 0 -38px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: "STKaiti", "KaiTi", serif;
+    font-size: 32px;
+    color: #ffe9c4;
+    background: radial-gradient(circle at 35% 30%, #e06a54, #b23a2e 56%, #7c1f18);
+    box-shadow: 0 10px 34px rgba(0,0,0,.55), inset 0 2px 7px rgba(255,255,255,.35);
+    opacity: 0;
+    transform: scale(.6);
+    transition: opacity .3s ease, transform .3s cubic-bezier(.2,1.5,.4,1);
+  }
+  #shutter.closed .sh-seal {
+    opacity: 1;
+    transform: scale(1);
+    transition-delay: .28s;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .town-bg, .tap-hint, .cover-hint { animation: none; }
+  }
+</style>
+</head>
+<body>
+<div id="app">
+
+  <!-- ================= 屏 1：雪夜小镇（可改标题） ================= -->
+  <section class="screen active" id="sc-town">
+    <img class="town-bg" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/TlgbbKiPeoIsRhxo8WMcjpySncc" alt="雪夜新年小镇" />
+    <div class="town-mask"></div>
+    <canvas class="fx-canvas" id="cv-town"></canvas>
+    <div id="snow"></div>
+
+    <header class="town-head">
+      <p class="kicker">HAPPY NEW YEAR</p>
+      <h1 class="year gold-text">2027</h1>
+      <p class="town-sub">雪落小镇 · 新年将至</p>
+    </header>
+
+    <button class="tap-hint" type="button">轻触屏幕，拆开祝福 <span class="chev">⌄</span></button>
+  </section>
+
+  <!-- ================= 屏 2：贺卡（封面 → 内页） ================= -->
+  <section class="screen" id="sc-book">
+    <div class="book-stage">
+      <div class="book" id="book">
+        <!-- 占位图：与内页同图，用来撑开书本比例 -->
+        <img class="book-sizer" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/XEs5bdjw3o4xMGxflClcexKlnGd" alt="" aria-hidden="true" />
+
+        <!-- 内页（下层） -->
+        <div class="leaf page-leaf">
+          <div class="plate">
+            <img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/XEs5bdjw3o4xMGxflClcexKlnGd" alt="贺卡内页" />
+            <div class="overlay letter" id="letter">
+              <div class="letter-inner">
+                <div class="lines">
+                  <!-- ===== 可修改：祝福正文（每行一个 <p>，只改标签中间的文字） ===== -->
+                  <p class="line reveal first">老师，新年快乐！</p>
+                  <p class="line reveal">新的一年，祝您身体健康，</p>
+                  <p class="line reveal">阖家欢乐。</p>
+                  <p class="line reveal">愿您带的学生，</p>
+                  <p class="line reveal">一届比一届听话、懂事，</p>
+                  <p class="line reveal">也愿您开开心心过好每一天。</p>
+                  <!-- ===== 可修改：内页署名 ===== -->
+                  <p class="line reveal sign">——您的学生 魏誉桁</p>
+                </div>
+                <button class="gold-btn reveal" id="btn-fire" type="button">点亮新年烟花</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 封面（上层，点击向左翻开） -->
+        <div class="leaf cover-leaf" id="cover">
+          <div class="plate">
+            <img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/AYnObsYMpoPl6SxLM1KclJNtnLe" alt="新年贺卡封面" />
+            <div class="overlay cover-text">
+              <p class="kicker">HAPPY NEW YEAR</p>
+              <!-- ===== 可修改：封面主标题 / 称呼 ===== -->
+              <h2 class="cover-title gold-text">元旦快乐</h2>
+              <p class="cover-to">致 亲爱的老师</p>
+            </div>
+            <div class="cover-hint">轻触翻开</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 屏 3：烟花结尾（可改文字与署名） ================= -->
+  <section class="screen" id="sc-finale">
+    <img class="finale-bg" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/TlgbbKiPeoIsRhxo8WMcjpySncc" alt="" aria-hidden="true" />
+    <div class="finale-mask"></div>
+    <canvas class="fx-canvas" id="cv-final"></canvas>
+    <div class="finale-inner">
+      <h2 class="finale-title gold-text">老师，新年快乐</h2>
+      <p class="finale-year">2027 · 元旦</p>
+      <!-- ===== 可修改：结尾署名 ===== -->
+      <p class="finale-sign">您的学生 魏誉桁 敬上</p>
+      <button class="ghost-btn" id="btn-replay" type="button">再看一遍</button>
+    </div>
+  </section>
+
+  <!-- 合拢转场 -->
+  <div id="shutter" aria-hidden="true">
+    <div class="sh-half sh-top"></div>
+    <div class="sh-half sh-bottom"></div>
+    <div class="sh-seal">新</div>
+  </div>
+
+</div>
+
+<script>
+(function () {
+  "use strict";
+
+  /* ---------- 小工具 ---------- */
+  const $ = (sel) => document.querySelector(sel);
+  const rand = (a, b) => a + Math.random() * (b - a);
+
+  const townScreen = $("#sc-town");
+  const bookScreen = $("#sc-book");
+  const finalScreen = $("#sc-finale");
+  const shutter = $("#shutter");
+  const book = $("#book");
+  const cover = $("#cover");
+  const letter = $("#letter");
+  const fireBtn = $("#btn-fire");
+  const replayBtn = $("#btn-replay");
+
+  /* ---------- 飘雪 ---------- */
+  (function makeSnow() {
+    const box = $("#snow");
+    const N = 38;
+    let html = "";
+    for (let i = 0; i < N; i++) {
+      const s = rand(2, 5.5).toFixed(1);
+      html += `<span style="--x:${rand(0, 100).toFixed(2)}%;--s:${s}px;` +
+              `--o:${rand(.35, .9).toFixed(2)};--d:${rand(7, 15).toFixed(2)}s;` +
+              `--delay:${(-rand(0, 15)).toFixed(2)}s;--drift:${rand(-60, 60).toFixed(0)}px"></span>`;
+    }
+    box.innerHTML = html;
+  })();
+
+  /* ---------- 轻量烟花 ---------- */
+  class Fireworks {
+    constructor(canvas, opts) {
+      opts = opts || {};
+      this.cv = canvas;
+      this.ctx = canvas.getContext("2d");
+      this.particles = [];
+      this.running = false;
+      this.raf = 0;
+      this.next = 0;
+      this.count = opts.count || 56;          // 每朵粒子数
+      this.speed = opts.speed || 1;           // 爆炸力度
+      this.gap = opts.gap || [900, 1800];     // 自动发射间隔 ms
+      this.burst = !!opts.burst;              // 启动时是否齐放两朵
+      this.dpr = Math.min(window.devicePixelRatio || 1, 2);
+      this._resize = this.resize.bind(this);
+      window.addEventListener("resize", this._resize);
+      this.resize();
+    }
+    resize() {
+      const r = this.cv.getBoundingClientRect();
+      this.w = r.width; this.h = r.height;
+      this.cv.width = Math.max(1, Math.round(r.width * this.dpr));
+      this.cv.height = Math.max(1, Math.round(r.height * this.dpr));
+      this.ctx.setTransform(this.dpr, 0, 0, this.dpr, 0, 0);
+    }
+    launch(x, y) {
+      if (x == null) { x = rand(this.w * .18, this.w * .82); }
+      if (y == null) { y = rand(this.h * .14, this.h * .42); }
+      // 统一暖金 / 橙红，避免冷色拖尾显乱
+      const hues = [46, 42, 38, 48, 32, 18, 350];
+      const hue = hues[Math.floor(Math.random() * hues.length)];
+      const n = this.count;
+      for (let i = 0; i < n; i++) {
+        const a = (Math.PI * 2 * i) / n + rand(-.08, .08);
+        const v = rand(1.6, 4.6) * this.speed;
+        this.particles.push({
+          x, y,
+          vx: Math.cos(a) * v,
+          vy: Math.sin(a) * v,
+          life: rand(48, 78),
+          age: 0,
+          size: rand(1.2, 2.2),
+          hue,
+          sat: rand(80, 100),
+          light: rand(55, 70)
+        });
+      }
+    }
+    frame(t) {
+      if (!this.running) return;
+      const ctx = this.ctx;
+      // 用“擦除透明”的方式做拖尾，不挡住下层 CSS 背景
+      ctx.globalCompositeOperation = "destination-out";
+      ctx.fillStyle = "rgba(0,0,0,0.32)";
+      ctx.fillRect(0, 0, this.w, this.h);
+      ctx.globalCompositeOperation = "lighter";
+
+      if (t > this.next) {
+        this.launch();
+        this.next = t + rand(this.gap[0], this.gap[1]);
+      }
+
+      for (let i = this.particles.length - 1; i >= 0; i--) {
+        const p = this.particles[i];
+        p.age++;
+        p.vx *= .98;
+        p.vy = p.vy * .98 + .034;
+        p.x += p.vx;
+        p.y += p.vy;
+        const k = 1 - p.age / p.life;
+        if (k <= 0) { this.particles.splice(i, 1); continue; }
+        const flicker = p.age > p.life * .6 ? (Math.random() * .5 + .5) : 1;
+        ctx.beginPath();
+        ctx.fillStyle = `hsla(${p.hue},${p.sat}%,${p.light}%,${(k * flicker).toFixed(3)})`;
+        ctx.arc(p.x, p.y, p.size * k + .4, 0, Math.PI * 2);
+        ctx.fill();
+      }
+      this.raf = requestAnimationFrame(this.frame.bind(this));
+    }
+    start() {
+      if (this.running) return;
+      this.running = true;
+      this.resize();
+      this.next = performance.now() + 520;
+      this.raf = requestAnimationFrame(this.frame.bind(this));
+      if (this.burst) {
+        this.launch(this.w * .3, this.h * .26);
+        this.launch(this.w * .7, this.h * .2);
+      }
+    }
+    stop() {
+      this.running = false;
+      cancelAnimationFrame(this.raf);
+      this.ctx.clearRect(0, 0, this.w, this.h);
+      this.particles = [];
+    }
+  }
+
+  const fwTown = new Fireworks($("#cv-town"), { count: 34, speed: .8, gap: [1600, 2800] });
+  const fwFinal = new Fireworks($("#cv-final"), { count: 66, speed: 1.04, gap: [600, 1100], burst: true });
+
+  /* ---------- 屏幕切换 ---------- */
+  function show(name) {
+    townScreen.classList.toggle("active", name === "town");
+    bookScreen.classList.toggle("active", name === "book");
+    finalScreen.classList.toggle("active", name === "final");
+    if (name === "town") fwTown.start(); else fwTown.stop();
+    if (name === "final") fwFinal.start(); else fwFinal.stop();
+  }
+
+  /* 合拢转场：先合上 → 执行切换 → 再打开 */
+  let swapping = false;
+  function shutterSwap(mid) {
+    return new Promise((resolve) => {
+      if (swapping) { resolve(); return; }
+      swapping = true;
+      shutter.classList.add("closed", "busy");
+      setTimeout(() => {
+        if (mid) mid();
+        setTimeout(() => {
+          shutter.classList.remove("closed");
+          setTimeout(() => {
+            shutter.classList.remove("busy");
+            swapping = false;
+            resolve();
+          }, 620);
+        }, 130);
+      }, 660);
+    });
+  }
+
+  /* ---------- 流程：雪镇 → 贺卡 ---------- */
+  let busy = false;
+  async function enterBook() {
+    if (busy || bookScreen.classList.contains("active")) return;
+    busy = true;
+    await shutterSwap(() => { resetLetter(); show("book"); });
+    busy = false;
+  }
+  townScreen.addEventListener("click", enterBook);
+
+  /* ---------- 翻封面 + 祝福逐行 ---------- */
+  let flipped = false;
+  let flipAt = 0;
+  let lineTimers = [];
+  let linesDone = false;
+  const lineEls = () => Array.from(document.querySelectorAll(".lines .reveal"));
+
+  function clearLineTimers() {
+    lineTimers.forEach(clearTimeout);
+    lineTimers = [];
+  }
+  function playLines() {
+    clearLineTimers();
+    linesDone = false;
+    const els = lineEls();
+    els.forEach((el) => el.classList.remove("show"));
+    fireBtn.classList.remove("show");
+    els.forEach((el, i) => {
+      lineTimers.push(setTimeout(() => el.classList.add("show"), 460 + i * 520));
+    });
+    // 兜底：无论行数多少，最后一行后一定出现按钮
+    lineTimers.push(setTimeout(finishLines, 460 + els.length * 520 + 420));
+  }
+  function finishLines() {
+    if (linesDone) return;
+    linesDone = true;
+    clearLineTimers();
+    lineEls().forEach((el) => el.classList.add("show"));
+    fireBtn.classList.add("show");
+  }
+  function resetLetter() {
+    flipped = false;
+    linesDone = false;
+    clearLineTimers();
+    book.classList.remove("flipped");
+    lineEls().forEach((el) => el.classList.remove("show"));
+    fireBtn.classList.remove("show");
+  }
+
+  cover.addEventListener("click", () => {
+    if (flipped) return;
+    flipped = true;
+    flipAt = Date.now();
+    book.classList.add("flipped");
+    setTimeout(playLines, 700); // 翻页进行到一半时开始落字
+  });
+
+  // 禁止误触：翻页后 2.4 秒内（正是逐行落字的阶段）点击内页不生效，
+  // 避免刚翻开就被点成"全部显示"。之后主动点击可一次性显示全部。
+  const pageLeaf = document.querySelector(".page-leaf");
+  pageLeaf.addEventListener("click", (e) => {
+    if (e.target.closest("button")) return;
+    if (!flipped || linesDone) return;
+    if (Date.now() - flipAt < 2400) return;
+    finishLines();
+  });
+
+  /* ---------- 内页 → 烟花 ---------- */
+  fireBtn.addEventListener("click", (e) => {
+    e.stopPropagation();
+    show("final"); // 直接淡入烟花屏，烟花在淡入时齐放，不再二次合板
+  });
+
+  // 结尾屏点击空白处也放一朵烟花
+  finalScreen.addEventListener("pointerdown", (e) => {
+    if (e.target.closest("button")) return;
+    const r = $("#cv-final").getBoundingClientRect();
+    fwFinal.launch(e.clientX - r.left, e.clientY - r.top);
+  });
+
+  /* ---------- 再看一遍 ---------- */
+  replayBtn.addEventListener("click", () => {
+    resetLetter();
+    show("town");
+  });
+
+  /* ---------- 切到后台时暂停动画，省电 ---------- */
+  document.addEventListener("visibilitychange", () => {
+    if (document.hidden) { fwTown.stop(); fwFinal.stop(); }
+    else {
+      if (townScreen.classList.contains("active")) fwTown.start();
+      if (finalScreen.classList.contains("active")) fwFinal.start();
+    }
+  });
+
+  // 初始：雪镇烟花
+  show("town");
+})();
+</script>
+</body>
+</html>
+
