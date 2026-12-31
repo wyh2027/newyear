@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>新年贺卡 · 2027</title>
+<style>
+  /* ============================================================
+     新年贺卡（雪镇 → 合拢 → 翻开贺卡 → 烟花）
+     纯 HTML/CSS/JS；图片为在线地址（需联网），日后也可换成本地 assets
+     ============================================================ */
+
+  * { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+  :root {
+    --gold: #e8c477;
+    --gold-light: #fff0c8;
+    --gold-deep: #b9852f;
+    --ink: #4a3526;
+    --night-1: #0a1730;
+    --night-2: #071126;
+  }
+
+  html, body {
+    height: 100%;
+    background: #04080f;
+    overflow: hidden;
+    font-family: "PingFang SC", "Microsoft YaHei", "Noto Sans SC", sans-serif;
+  }
+
+  body {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  /* 手机画框：手机上全屏，电脑上居中显示成一台“手机” */
+  #app {
+    position: relative;
+    width: 100%;
+    height: 100dvh;
+    max-width: 480px;
+    overflow: hidden;
+    background: var(--night-1);
+  }
+  @media (min-width: 520px) {
+    #app {
+      height: min(94vh, 980px);
+      border-radius: 30px;
+      border: 1px solid rgba(232, 196, 119, .22);
+      box-shadow: 0 30px 90px rgba(0, 0, 0, .7);
+    }
+  }
+
+  .screen {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity .55s ease;
+    overflow: hidden;
+  }
+  .screen.active { opacity: 1; visibility: visible; }
+
+  img { -webkit-user-drag: none; user-select: none; }
+
+  /* 烫金文字通用 */
+  .gold-text {
+    background: linear-gradient(180deg, #fff7dc 0%, #f3d488 46%, #cf9d45 72%, #f6e2ac 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  /* ============================================================
+     屏 1：雪夜小镇
+     ============================================================ */
+  #sc-town { cursor: pointer; }
+
+  .town-bg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transform: scale(1.08);
+    animation: kenburns 28s ease-in-out infinite alternate;
+  }
+  @keyframes kenburns {
+    from { transform: scale(1.08) translateY(0); }
+    to   { transform: scale(1.17) translateY(-1.2%); }
+  }
+
+  .town-mask {
+    position: absolute;
+    inset: 0;
+    background:
+      linear-gradient(180deg, rgba(4, 10, 24, .78) 0%, rgba(4, 10, 24, .12) 26%, rgba(4, 10, 24, 0) 42%),
+      linear-gradient(0deg, rgba(4, 10, 24, .85) 0%, rgba(4, 10, 24, .1) 30%, rgba(4, 10, 24, 0) 52%);
+  }
+
+  .fx-canvas {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+  }
+
+  /* 飘雪 */
+  #snow { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
+  #snow span {
+    position: absolute;
+    top: -4vh;
+    left: var(--x);
+    width: var(--s);
+    height: var(--s);
+    border-radius: 50%;
+    background: rgba(255, 255, 255, var(--o));
+    box-shadow: 0 0 6px rgba(255, 255, 255, .5);
+    animation: snowfall var(--d) linear infinite;
+    animation-delay: var(--delay);
+  }
+  @keyframes snowfall {
+    0%   { transform: translate3d(0, -4vh, 0); }
+    100% { transform: translate3d(var(--drift), 108vh, 0); }
+  }
+
+  .town-head {
+    position: absolute;
+    top: calc(env(safe-area-inset-top, 0px) + 30px);
+    left: 0;
+    right: 0;
+    text-align: center;
+    padding: 0 24px;
+    pointer-events: none;
+  }
+  .kicker {
+    font-size: 11px;
+    letter-spacing: .42em;
+    text-indent: .42em;
+    color: rgba(255, 232, 180, .82);
+    font-weight: 500;
+  }
+  .year {
+    margin: 8px 0 4px;
+    font-family: Georgia, "Times New Roman", "Songti SC", serif;
+    font-size: clamp(58px, 17vw, 86px);
+    font-weight: 900;
+    line-height: 1;
+    letter-spacing: .04em;
+    filter: drop-shadow(0 6px 22px rgba(255, 190, 90, .35));
+  }
+  .town-sub {
+    font-size: 14px;
+    letter-spacing: .28em;
+    text-indent: .28em;
+    color: rgba(255, 244, 222, .92);
+    text-shadow: 0 2px 10px rgba(0, 0, 0, .6);
+  }
+
+  .tap-hint {
+    position: absolute;
+    left: 50%;
+    bottom: calc(env(safe-area-inset-bottom, 0px) + 38px);
+    transform: translateX(-50%);
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    white-space: nowrap;
+    padding: 13px 26px;
+    border-radius: 999px;
+    border: 1px solid rgba(232, 196, 119, .55);
+    background: rgba(10, 22, 46, .52);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    color: var(--gold-light);
+    font-size: 14px;
+    letter-spacing: .12em;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, .4), inset 0 1px 0 rgba(255, 240, 200, .18);
+    animation: breathe 2.2s ease-in-out infinite;
+    cursor: pointer;
+  }
+  .tap-hint .chev { animation: bob 1.6s ease-in-out infinite; }
+  @keyframes breathe {
+    0%, 100% { box-shadow: 0 10px 30px rgba(0,0,0,.4), 0 0 0 rgba(232,196,119,0); }
+    50%      { box-shadow: 0 10px 30px rgba(0,0,0,.4), 0 0 26px rgba(232,196,119,.35); }
+  }
+  @keyframes bob { 0%,100% { transform: translateY(0); } 50% { transform: translateY(3px); } }
+
+  /* ============================================================
+     屏 2：贺卡（封面 + 翻开的内页）
+     ============================================================ */
+  #sc-book {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 14px;
+    background:
+      radial-gradient(120% 80% at 50% 0%, #18345f 0%, #0d1d3d 52%, #071226 100%);
+  }
+
+  .book-stage {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    perspective: 1900px;
+  }
+
+  /* 用一张占位图把书本尺寸“撑开”，封面/内页再绝对对齐它 */
+  .book {
+    position: relative;
+    max-width: 100%;
+    max-height: 100%;
+    transform-style: preserve-3d;
+    -webkit-transform-style: preserve-3d;
+  }
+  .book-sizer {
+    display: block;
+    max-width: 100%;
+    max-height: calc(100dvh - 28px);
+    width: auto;
+    height: auto;
+    visibility: hidden;
+  }
+
+  .leaf { position: absolute; inset: 0; }
+  .plate { position: relative; width: 100%; height: 100%; }
+  .plate > img { width: 100%; height: 100%; object-fit: fill; display: block; border-radius: 6px; }
+  /* 只给定位上下文；具体四边由封面/内页各自的类决定，避免 inset 简写覆盖 */
+  .plate .overlay { position: absolute; }
+
+  /* 封面：绕左书脊翻开 */
+  .cover-leaf {
+    z-index: 2;
+    transform-origin: left center;
+    -webkit-transform-origin: left center;
+    transition: transform 1.05s cubic-bezier(.62, .02, .3, 1);
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+    cursor: pointer;
+    filter: drop-shadow(0 24px 50px rgba(0, 0, 0, .55));
+  }
+  #book.flipped .cover-leaf {
+    transform: rotateY(-168deg);
+    pointer-events: none;
+  }
+  /* 书脊阴影，增加立体感 */
+  .cover-leaf::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: 6px;
+    background: linear-gradient(90deg, rgba(0,0,0,.28) 0%, rgba(0,0,0,0) 7%);
+    pointer-events: none;
+  }
+
+  /* 封面文字：位置按封面图留白区校准 */
+  .cover-text {
+    position: absolute;
+    lef
